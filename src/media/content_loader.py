@@ -97,12 +97,6 @@ class ContentLoader:
             
         return sorted(pictures)
         
-    def get_video_for_button(self, button_id: int) -> Optional[str]:
-        """Get video path for a button press"""
-        from input.button_mapper import ButtonMapper
-        mapper = ButtonMapper(self.settings)
-        return mapper.get_video_for_button(button_id)
-        
     def get_video_by_name(self, name: str) -> Optional[Path]:
         """Get video by filename"""
         for video in self.videos:

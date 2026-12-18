@@ -85,7 +85,6 @@ except ImportError:
                     def close(self):
                         pass
 
-from .button_mapper import ButtonMapper
 from .debouncer import Debouncer
 from .led_controller import LEDController
 
@@ -95,7 +94,6 @@ logger = logging.getLogger(__name__)
 class GPIOController:
     def __init__(self, settings):
         self.settings = settings
-        self.button_mapper = ButtonMapper(settings)
         self.debouncer = Debouncer(settings.input.debounce_time)
         self.led_controller = LEDController(settings)
 

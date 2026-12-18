@@ -77,8 +77,6 @@ class WW2Kiosk:
             if self.led_controller:
                 await self.led_controller.progress_indicator("Loading media content", 6, 2)
 
-            # CategoryStore replaces the old ButtonMapper — same JSON dir,
-            # but a richer schema with N items per category.
             self.store = CategoryStore(self.settings)
 
             # Initialize display
