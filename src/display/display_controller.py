@@ -25,7 +25,6 @@ class DisplayController:
         self.settings = settings
         self.store = store      # CategoryStore — None disables menus
         self.current_mode = DisplayMode.IDLE
-        self.last_activity = time.time()
         self.menu_shown_at = 0.0
 
         self.video_player = VideoPlayer(settings)
@@ -33,8 +32,6 @@ class DisplayController:
         self.slideshow = Slideshow(settings)
         self.category_menu = CategoryMenu(settings, store) if store else None
         self.item_menu = ItemMenu(settings, store) if store else None
-
-        self.idle_timeout = settings.display.idle_timeout
 
         # Strong refs for background tasks. asyncio holds only weak refs and
         # may garbage-collect orphan tasks at any time — without this, the
@@ -116,7 +113,6 @@ class DisplayController:
             await self.slideshow.stop()
 
         self.current_mode = DisplayMode.VIDEO
-        self.last_activity = time.time()
 
         # Cancel any in-flight end-handler from a previous play so we don't
         # have two handlers racing to restart the slideshow.
@@ -139,7 +135,6 @@ class DisplayController:
             await self.slideshow.stop()
 
         self.current_mode = DisplayMode.VIDEO   # reuse VIDEO mode — same UX
-        self.last_activity = time.time()
 
         if self._end_handler_task and not self._end_handler_task.done():
             self._end_handler_task.cancel()
@@ -151,7 +146,6 @@ class DisplayController:
     async def _pdf_play_handler(self, pdf_path):
         await self.pdf_player.play(pdf_path)
         logger.info("PDF playback completed")
-        self.last_activity = time.time()
         # No wmctrl raise needed — we never left the pygame window.
         await asyncio.sleep(0.5)
         if self.item_menu is not None and self.item_menu.cat_id is not None:
@@ -173,7 +167,6 @@ class DisplayController:
         """
         await self.video_player.wait_for_completion()
         logger.info("Video playback completed")
-        self.last_activity = time.time()
 
         # Raise the kiosk pygame window back to the top of the X stack.
         try:
@@ -194,15 +187,7 @@ class DisplayController:
             await self.show_item_menu(self.item_menu.cat_id)
         else:
             await self.start_slideshow()
-        
-    def should_return_to_slideshow(self):
-        """Idle-timeout return is no longer the right mechanism — _video_end_handler
-        already restarts the slideshow when mpv exits naturally. Returning True
-        here while a video is playing forcibly killed mpv mid-clip after 30 sec.
-        Kept as a no-op so the main run-loop's call site doesn't need to change.
-        """
-        return False
-        
+
     async def cleanup(self):
         """Clean up display resources"""
         logger.info("Cleaning up display controller")
