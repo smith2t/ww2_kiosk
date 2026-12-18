@@ -61,12 +61,12 @@ if command -v uv &> /dev/null; then
     echo "⚡ Using uv for fast package installation..."
     uv pip install --upgrade pip
     # Install packages without GPIO dependencies first
-    uv pip install pygame Pillow PyYAML python-vlc flask python-pptx PyPDF2 PyMuPDF asyncio pytest black pylint flake8 mypy pytest-cov
+    uv pip install pygame Pillow PyYAML flask PyMuPDF pytest black pylint flake8 mypy pytest-cov
 else
     echo "📦 Using pip for package installation..."
     pip install --upgrade pip
     # Install packages without GPIO dependencies first
-    pip install pygame Pillow PyYAML python-vlc flask python-pptx PyPDF2 PyMuPDF asyncio pytest black pylint flake8 mypy pytest-cov
+    pip install pygame Pillow PyYAML flask PyMuPDF pytest black pylint flake8 mypy pytest-cov
 fi
 
 # GPIO support note
