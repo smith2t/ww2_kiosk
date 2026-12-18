@@ -294,16 +294,6 @@ class WW2Kiosk:
                     logger.info("Menu timed out — returning to slideshow")
                     await self.display_controller.start_slideshow()
 
-                # Check for idle timeout
-                if self.display_controller.should_return_to_slideshow():
-                    await self.display_controller.start_slideshow()
-                    # Restart slideshow LED indicator
-                    if self.led_controller:
-                        await self.led_controller.stop_animations()
-                        t = asyncio.create_task(self.led_controller.slideshow_mode_indicator())
-                        self._bg_tasks.add(t)
-                        t.add_done_callback(self._bg_tasks.discard)
-                    
         except Exception as e:
             logger.error(f"Runtime error: {e}")
             raise

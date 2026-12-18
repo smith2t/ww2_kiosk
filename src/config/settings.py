@@ -13,7 +13,6 @@ class DisplaySettings:
     slideshow_interval: int = 10  # seconds per picture in the attract loop
     transition_duration: float = 1.0  # seconds
     shuffle_slideshow: bool = True
-    idle_timeout: int = 30  # legacy; not used since menu_timeout_sec replaced it
     menu_timeout_sec: int = 30  # menu auto-returns to slideshow after this idle
     countdown_sec: int = 3       # 3-2-1 before a video/PDF starts
     pdf_page_duration: int = 8   # seconds per PDF page during playback
@@ -158,7 +157,6 @@ class Settings:
                 'slideshow_interval': self.display.slideshow_interval,
                 'transition_duration': self.display.transition_duration,
                 'shuffle_slideshow': self.display.shuffle_slideshow,
-                'idle_timeout': self.display.idle_timeout,
                 'video_player': self.display.video_player,
             },
             'input': {
