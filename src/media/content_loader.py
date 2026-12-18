@@ -2,15 +2,12 @@ import logging
 from pathlib import Path
 from typing import List, Optional
 
-from .playlist_manager import PlaylistManager
-
 logger = logging.getLogger(__name__)
 
 
 class ContentLoader:
     def __init__(self, settings):
         self.settings = settings
-        self.playlist_manager = PlaylistManager(settings)
         
         self.videos_dir = Path(settings.media.videos_dir)
         self.pictures_dir = Path(settings.media.pictures_dir)
@@ -33,9 +30,6 @@ class ContentLoader:
         # Scan for pictures
         self.pictures = await self._scan_pictures()
         logger.info(f"Found {len(self.pictures)} pictures")
-        
-        # Load playlists
-        await self.playlist_manager.load_playlists()
         
     async def _scan_videos(self) -> List[Path]:
         """Scan for video files with format validation"""
