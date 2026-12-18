@@ -108,7 +108,7 @@ The WW2 Kiosk is a Python-based multimedia display system running on Raspberry P
 
 #### 3. Input Handler (`src/input/`)
 - **gpio_controller.py**: Interfaces with GPIO pins for button detection
-- **button_mapper.py**: Maps physical buttons to video files
+- **category_store.py**: Loads the media catalog and migrates legacy button mappings
 - **debouncer.py**: Prevents accidental multiple triggers
 
 #### 4. Media Manager (`src/media/`)
