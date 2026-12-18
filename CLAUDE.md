@@ -113,7 +113,6 @@ The WW2 Kiosk is a Python-based multimedia display system running on Raspberry P
 
 #### 4. Media Manager (`src/media/`)
 - **content_loader.py**: Loads and validates media files
-- **playlist_manager.py**: Manages video and picture playlists
 - **file_watcher.py**: Monitors for new media via SMB
 
 #### 5. Network Services (`src/network/`)

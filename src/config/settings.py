@@ -72,7 +72,6 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 class ConfigSettings:
     config_file: str = str(_REPO_ROOT / "config" / "config.yaml")
     button_mappings_file: str = str(_REPO_ROOT / "config" / "button_mappings.json")
-    playlists_file: str = str(_REPO_ROOT / "config" / "playlists.json")
 
 
 @dataclass
