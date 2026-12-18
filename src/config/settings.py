@@ -2,7 +2,6 @@ import os
 import yaml
 from pathlib import Path
 from dataclasses import dataclass, field
-from typing import Optional
 
 
 @dataclass
@@ -11,7 +10,6 @@ class DisplaySettings:
     width: int = 1920
     height: int = 1080
     slideshow_interval: int = 10  # seconds per picture in the attract loop
-    transition_duration: float = 1.0  # seconds
     shuffle_slideshow: bool = True
     idle_timeout: int = 30  # legacy; not used since menu_timeout_sec replaced it
     menu_timeout_sec: int = 30  # menu auto-returns to slideshow after this idle
@@ -144,48 +142,3 @@ class Settings:
                             
             except Exception as e:
                 print(f"Warning: Failed to load config file: {e}")
-                
-    def save_to_file(self, path: Optional[str] = None):
-        """Save current settings to YAML file"""
-        config_path = Path(path or self.config.config_file)
-        config_path.parent.mkdir(parents=True, exist_ok=True)
-        
-        config = {
-            'display': {
-                'fullscreen': self.display.fullscreen,
-                'width': self.display.width,
-                'height': self.display.height,
-                'slideshow_interval': self.display.slideshow_interval,
-                'transition_duration': self.display.transition_duration,
-                'shuffle_slideshow': self.display.shuffle_slideshow,
-                'idle_timeout': self.display.idle_timeout,
-                'video_player': self.display.video_player,
-            },
-            'input': {
-                'button1_pin': self.input.button1_pin,
-                'button2_pin': self.input.button2_pin,
-                'button3_pin': self.input.button3_pin,
-                'button4_pin': self.input.button4_pin,
-                'debounce_time': self.input.debounce_time,
-            },
-            'media': {
-                'base_dir': self.media.base_dir,
-                'videos_dir': self.media.videos_dir,
-                'pictures_dir': self.media.pictures_dir,
-            },
-            'network': {
-                'enable_ap': self.network.enable_ap,
-                'ap_ssid': self.network.ap_ssid,
-                'ap_password': self.network.ap_password,
-                'ap_interface': self.network.ap_interface,
-                'enable_smb': self.network.enable_smb,
-                'smb_username': self.network.smb_username,
-                'smb_password': self.network.smb_password,
-                'enable_web': self.network.enable_web,
-                'web_host': self.network.web_host,
-                'web_port': self.network.web_port,
-            }
-        }
-        
-        with open(config_path, 'w') as f:
-            yaml.dump(config, f, default_flow_style=False)

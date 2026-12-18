@@ -102,21 +102,3 @@ class ContentLoader:
         from input.button_mapper import ButtonMapper
         mapper = ButtonMapper(self.settings)
         return mapper.get_video_for_button(button_id)
-        
-    def get_video_by_name(self, name: str) -> Optional[Path]:
-        """Get video by filename"""
-        for video in self.videos:
-            if video.name == name:
-                return video
-        return None
-        
-    def get_picture_by_name(self, name: str) -> Optional[Path]:
-        """Get picture by filename"""
-        for picture in self.pictures:
-            if picture.name == name:
-                return picture
-        return None
-        
-    async def refresh(self):
-        """Refresh media content"""
-        await self.scan_media()

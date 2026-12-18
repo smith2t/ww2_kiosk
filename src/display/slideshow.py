@@ -17,8 +17,8 @@ class Slideshow:
         self.current_image_index = 0
         self.slides = []  # Changed from images to slides to include all media types
 
-        # NOTE: don't cache slideshow_interval / shuffle / transition_duration
-        # here — they're read from self.settings at use-time so the /settings
+        # NOTE: don't cache slideshow_interval / shuffle here —
+        # they're read from self.settings at use-time so the /settings
         # web page can change them on a running kiosk without a restart.
 
         self.screen = None

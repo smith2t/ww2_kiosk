@@ -93,13 +93,6 @@ class CategoryStore:
             out.append(cat)
         return out
 
-    def replace_category(self, cat_id: str, title: str, items: List[Item]) -> None:
-        cat_id = str(cat_id)
-        if cat_id not in {"1", "2", "3", "4"}:
-            raise ValueError(f"invalid cat_id: {cat_id}")
-        self.categories[cat_id] = Category(cat_id=cat_id, title=title, items=list(items))
-        self.save()
-
     def resolve_item_path(self, cat_id, index: int) -> Optional[str]:
         """Returns the absolute video path for cat[cat_id].items[index] if it exists on disk."""
         cat = self.get_category(cat_id)

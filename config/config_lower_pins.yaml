@@ -3,7 +3,6 @@ display:
   width: 1920
   height: 1080
   slideshow_interval: 10  # seconds between images
-  transition_duration: 1.0  # fade transition time
   shuffle_slideshow: true
   idle_timeout: 30  # seconds before returning to slideshow
   video_player: vlc  # omxplayer (hardware accel) or vlc
